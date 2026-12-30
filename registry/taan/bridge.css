@@ -1,0 +1,14 @@
+/* Optional: gives shadcn/ui components already in your project Taan's colours, font and square corners.
+   Import it after your globals.css. */
+:root, :root.dark, :root[data-theme="dark"] {
+  --background: var(--t-ground); --foreground: var(--t-ink);
+  --card: var(--t-ground); --card-foreground: var(--t-ink);
+  --popover: var(--t-ground); --popover-foreground: var(--t-ink);
+  --primary: var(--t-main); --primary-foreground: var(--t-on-main);
+  --secondary: var(--t-cloth); --secondary-foreground: var(--t-ink);
+  --muted: var(--t-cloth); --muted-foreground: var(--t-soft);
+  --accent: var(--t-second); --accent-foreground: var(--t-on-second);
+  --destructive: var(--t-bad); --border: var(--t-line); --input: var(--t-edge); --ring: var(--t-focus);
+  --chart-1: var(--t-main); --chart-2: var(--t-second); --chart-3: var(--t-third); --chart-4: var(--t-ink); --chart-5: var(--t-soft);
+  --radius: 0rem; --font-sans: var(--t-font);
+}

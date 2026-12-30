@@ -1,0 +1,217 @@
+/* Taan: tokens, shape and component styles.
+   Change a cloth by setting data-cloth on <html>; change the mode with data-theme or the .dark class. */
+
+:root {
+  --t-ground: #ffffff;
+  --t-cloth: #f8f0f2;
+  --t-ink: #21131d;
+  --t-soft: #645361;
+  --t-line: #decfd7;
+  --t-edge: #8b7785;
+
+  --t-main: #a3124f;
+  --t-main-deep: #7f0c3c;
+  --t-on-main: #ffffff;
+  --t-second: #f0a202;
+  --t-on-second: #21131d;
+  --t-third: #0e5e52;
+
+  --t-good: #17603a;
+  --t-warn: #8a4b00;
+  --t-bad: #b3260e;
+  --t-bad-deep: #8c1a07;
+  --t-on-bad: #ffffff;
+  --t-focus: #1452b8;
+
+  --t-font: "Anek Latin Variable", "Anek Latin", "Anek Devanagari", "Noto Sans", sans-serif;
+  --t-step: 4px;
+  --t-tap: 44px;
+}
+:root[data-cloth="dhara"] {
+  --t-cloth: #ecf3f4; --t-ink: #10222a; --t-soft: #4a5f68; --t-line: #cbd9dd; --t-edge: #6d838c;
+  --t-main: #0a5a70; --t-main-deep: #064354; --t-second: #dd8f2d; --t-on-second: #10222a; --t-third: #8e2f45;
+}
+:root[data-cloth="sal"] {
+  --t-cloth: #f0f4ea; --t-ink: #18210f; --t-soft: #536047; --t-line: #d3dcc8; --t-edge: #75826a;
+  --t-main: #2c5a1e; --t-main-deep: #1d4212; --t-second: #ee7f3b; --t-on-second: #18210f; --t-third: #6b2b5c;
+}
+
+:root[data-theme="dark"], :root.dark {
+  color-scheme: dark;
+  --t-ground: #1d1119; --t-cloth: #2b1b26; --t-ink: #fbeff4; --t-soft: #ccb5c3; --t-line: #4a3442; --t-edge: #957c8c;
+  --t-main: #ff8db5; --t-main-deep: #ffb0cc; --t-on-main: #2b0615; --t-second: #ffb92e; --t-third: #63c9b5;
+  --t-good: #7fd6a0; --t-warn: #ffc261; --t-bad: #ff9b85; --t-bad-deep: #ffbcac; --t-on-bad: #330a02; --t-focus: #9cc4ff;
+}
+:root[data-theme="dark"][data-cloth="dhara"], :root.dark[data-cloth="dhara"] {
+  --t-ground: #0d1b21; --t-cloth: #162a32; --t-ink: #eaf5f8; --t-soft: #a9c0c9; --t-line: #2c444e; --t-edge: #6f8d99;
+  --t-main: #74cfe6; --t-main-deep: #a0e2f2; --t-on-main: #04242e; --t-second: #f3ad55; --t-third: #f08fa5;
+}
+:root[data-theme="dark"][data-cloth="sal"], :root.dark[data-cloth="sal"] {
+  --t-ground: #131a0e; --t-cloth: #202a18; --t-ink: #f2f7ea; --t-soft: #b7c4aa; --t-line: #37452c; --t-edge: #7c8e6e;
+  --t-main: #a3d98b; --t-main-deep: #c2e9b0; --t-on-main: #10240a; --t-second: #ff9f63; --t-third: #dc9fce;
+}
+
+/* The step cut. The shape is painted by two layers behind the element,
+   so focus outlines, menus and shadows on the element itself are never clipped. */
+.t-cut { position: relative; isolation: isolate; --cut-edge: var(--t-edge); --cut-fill: var(--t-ground); --cut-w: 1.5px; --cut-step: var(--t-step); }
+.t-cut::before, .t-cut::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 2 * var(--cut-step)) 0, calc(100% - 2 * var(--cut-step)) var(--cut-step),
+    calc(100% - var(--cut-step)) var(--cut-step), calc(100% - var(--cut-step)) calc(2 * var(--cut-step)),
+    100% calc(2 * var(--cut-step)), 100% 100%,
+    calc(2 * var(--cut-step)) 100%, calc(2 * var(--cut-step)) calc(100% - var(--cut-step)),
+    var(--cut-step) calc(100% - var(--cut-step)), var(--cut-step) calc(100% - 2 * var(--cut-step)),
+    0 calc(100% - 2 * var(--cut-step)));
+}
+.t-cut::before { inset: 0; background: var(--cut-edge); }
+.t-cut::after { inset: var(--cut-w); background: var(--cut-fill); }
+
+/* Type */
+.t-root { font-family: var(--t-font); font-size: 1rem; line-height: 1.5; color: var(--t-ink); background: var(--t-ground); }
+.t-title { font-family: var(--t-font); font-weight: 700; font-stretch: 78%; line-height: 1.04; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.t-soft { color: var(--t-soft); }
+
+/* Focus is the same everywhere */
+.t-btn:focus-visible, .t-tab:focus-visible, .t-panel:focus-visible, .t-dialog:focus-visible,
+.t-box:has(:focus-visible), .t-choice :is(input):focus-visible + .t-mark { outline: 3px solid var(--t-focus); outline-offset: 2px; }
+
+/* Button */
+.t-btn {
+  appearance: none; border: 0; background: none; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: .55em;
+  min-height: var(--t-tap); padding: .35rem 1.15rem; font: 600 1rem/1.2 var(--t-font); color: var(--t-ink);
+}
+.t-btn[data-look="main"] { color: var(--t-on-main); --cut-fill: var(--t-main); --cut-edge: var(--t-main); }
+.t-btn[data-look="main"]:hover { --cut-fill: var(--t-main-deep); --cut-edge: var(--t-main-deep); }
+.t-btn[data-look="plain"]:hover { --cut-fill: var(--t-cloth); --cut-edge: var(--t-ink); }
+.t-btn[data-look="bad"] { color: var(--t-on-bad); --cut-fill: var(--t-bad); --cut-edge: var(--t-bad); }
+.t-btn[data-look="bad"]:hover { --cut-fill: var(--t-bad-deep); --cut-edge: var(--t-bad-deep); }
+.t-btn[data-look="quiet"] { color: var(--t-main); padding-inline: .5rem; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .28em; }
+.t-btn[data-look="quiet"]:hover { color: var(--t-main-deep); background: var(--t-cloth); }
+.t-btn:active { translate: 0 1px; }
+.t-btn[aria-disabled="true"], .t-btn:disabled { cursor: not-allowed; color: var(--t-soft); --cut-fill: var(--t-cloth) !important; --cut-edge: var(--t-line) !important; translate: none; }
+
+/* Field */
+.t-field { display: grid; gap: .3rem; align-content: start; min-width: 0; }
+.t-label { font-weight: 600; }
+.t-hint { color: var(--t-soft); font-size: .9375rem; margin: 0; }
+.t-error { display: flex; gap: .45rem; align-items: flex-start; color: var(--t-bad); font-weight: 600; font-size: .9375rem; margin: 0; }
+.t-error svg { margin-top: .22em; }
+.t-box { display: flex; align-items: center; }
+.t-box > :is(input, textarea, select) {
+  appearance: none; border: 0; outline: 0; background: none; width: 100%; min-width: 0; min-height: var(--t-tap);
+  padding: .45rem .8rem; font: 1rem/1.4 var(--t-font); color: var(--t-ink);
+}
+.t-box > textarea { min-height: 6.5rem; resize: vertical; padding-bottom: .9rem; }
+.t-box > select { padding-inline-end: 2.4rem; cursor: pointer; }
+.t-box > select option { background: var(--t-ground); color: var(--t-ink); }
+.t-box > svg { position: absolute; inset-inline-end: .85rem; pointer-events: none; }
+.t-box > ::placeholder { color: var(--t-soft); opacity: 1; }
+.t-box:hover { --cut-edge: var(--t-ink); }
+.t-box:has([aria-invalid="true"]) { --cut-edge: var(--t-bad); --cut-w: 2.5px; }
+.t-box:has(:disabled) { --cut-fill: var(--t-cloth); --cut-edge: var(--t-line); }
+
+/* Checkbox, radio, switch */
+.t-choice { position: relative; display: flex; gap: .7rem; align-items: flex-start; min-height: var(--t-tap); padding-block: .6rem; cursor: pointer; }
+.t-choice input { position: absolute; opacity: 0; width: var(--t-tap); height: var(--t-tap); margin: 0; inset: 0 auto auto -.5rem; cursor: inherit; }
+.t-choice:has(:disabled) { color: var(--t-soft); cursor: not-allowed; }
+.t-choice small { display: block; color: var(--t-soft); font-size: .9375rem; }
+.t-mark { flex: none; display: grid; place-items: center; width: 24px; height: 24px; color: var(--t-on-main); border: 2px solid var(--t-edge); background: var(--t-ground); }
+.t-mark > svg { visibility: hidden; }
+.t-choice:hover input:not(:disabled) + .t-mark { border-color: var(--t-ink); }
+.t-choice input:checked + .t-mark { background: var(--t-main); border-color: var(--t-main); }
+.t-choice input:checked + .t-mark > svg { visibility: visible; }
+.t-choice input[type="radio"] + .t-mark { border: 0; background: none; color: var(--t-edge); }
+.t-choice input[type="radio"] + .t-mark > svg { visibility: visible; }
+.t-choice input[type="radio"] + .t-mark .t-heart { visibility: hidden; }
+.t-choice input[type="radio"]:checked + .t-mark { color: var(--t-main); }
+.t-choice input[type="radio"]:checked + .t-mark .t-heart { visibility: visible; }
+.t-choice input[role="switch"] { width: 60px; }
+.t-choice input[role="switch"] + .t-mark { width: 48px; justify-items: start; padding: 2px; }
+.t-choice input[role="switch"] + .t-mark::before { content: ""; width: 20px; height: 16px; background: var(--t-edge); transition: translate .14s steps(4); }
+.t-choice input[role="switch"]:checked + .t-mark::before { background: var(--t-on-main); translate: 20px 0; }
+.t-group { border: 0; padding: 0; margin: 0; min-width: 0; }
+.t-group > legend { font-weight: 600; padding: 0; }
+
+/* Tabs */
+.t-tabs { display: flex; overflow-x: auto; border-bottom: 1.5px solid var(--t-line); padding: 4px 4px 0; }
+.t-tab { appearance: none; border: 0; background: none; flex: none; min-height: var(--t-tap); padding: .3rem 1rem 0; font: 600 1rem/1.2 var(--t-font); color: var(--t-soft); cursor: pointer; display: grid; grid-template-rows: 1fr 8px; gap: 6px; align-items: center; }
+.t-tab:focus-visible { outline-offset: -3px; }
+.t-tab:hover { color: var(--t-ink); }
+.t-tab[aria-selected="true"] { color: var(--t-ink); }
+.t-tab > .t-weave { visibility: hidden; height: 8px; width: 0; min-width: 100%; }
+.t-tab[aria-selected="true"] > .t-weave { visibility: visible; }
+.t-panel { padding-block: 1.1rem; }
+
+/* Sheet: one bounded piece of work */
+.t-sheet { --cut-step: calc(2 * var(--t-step)); --cut-edge: var(--t-line); padding: clamp(1rem, 3vw, 1.6rem); min-width: 0; }
+.t-sheet[data-tone="cloth"] { --cut-fill: var(--t-cloth); --cut-edge: var(--t-cloth); }
+.t-sheet[data-tone="main"] { --cut-fill: var(--t-main); --cut-edge: var(--t-main); color: var(--t-on-main); }
+
+/* Dialog */
+.t-dialog { --cut-step: calc(2 * var(--t-step)); --cut-edge: var(--t-ink); --cut-w: 2px; border: 0; background: none; color: var(--t-ink); font-family: var(--t-font); padding: 0; width: min(32rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); }
+.t-dialog[open] { position: fixed; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.t-dialog::backdrop { background: color-mix(in srgb, var(--t-ink) 55%, transparent); }
+:root[data-theme="dark"] .t-dialog::backdrop, :root.dark .t-dialog::backdrop { background: rgb(0 0 0 / .7); }
+.t-dialog-head { display: flex; gap: 1rem; align-items: flex-start; justify-content: space-between; padding: 1.3rem 1.1rem .4rem 1.5rem; }
+.t-dialog-head .t-title { font-size: 1.6rem; padding-top: .35rem; }
+.t-dialog-body { overflow-y: auto; padding: .4rem 1.5rem 1.5rem; }
+.t-close { padding: 0; width: var(--t-tap); }
+
+/* Notice and tag: a glyph and words, never colour alone */
+.t-notice { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .15rem .8rem; padding: .9rem 1.1rem; --cut-fill: var(--t-cloth); --cut-edge: currentColor; }
+.t-notice > svg { margin-top: .2rem; }
+.t-notice > div { color: var(--t-ink); }
+.t-notice strong { display: block; }
+.t-notice p { margin: 0; }
+.t-tag { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; font-size: .9375rem; line-height: 1.3; white-space: nowrap; }
+[data-status="note"] { color: var(--t-soft); }
+[data-status="good"] { color: var(--t-good); }
+[data-status="warn"] { color: var(--t-warn); }
+[data-status="bad"] { color: var(--t-bad); }
+
+/* Table */
+.t-table-wrap { overflow-x: auto; }
+.t-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.t-table caption { text-align: start; font-weight: 600; padding-bottom: .5rem; }
+.t-table th { text-align: start; font-weight: 600; color: var(--t-soft); }
+.t-table :is(th, td) { padding: .65rem 1.4rem .65rem 0; border-bottom: 1px solid var(--t-line); vertical-align: middle; }
+.t-table thead th { border-bottom: 2px solid var(--t-ink); }
+.t-table tbody th { color: var(--t-ink); }
+.t-table [data-num] { text-align: end; white-space: nowrap; }
+.t-table :is(th, td):last-child { padding-inline-end: 0; }
+
+@media (max-width: 560px) {
+  .t-table, .t-table tbody, .t-table caption { display: block; }
+  .t-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .t-table tbody tr { display: grid; padding-block: .8rem; border-bottom: 1px solid var(--t-line); }
+  .t-table tbody tr:first-child { border-top: 2px solid var(--t-ink); }
+  .t-table tbody :is(th, td) { display: flex; justify-content: space-between; gap: 1rem; padding: .2rem 0; border: 0; }
+  .t-table tbody td[data-label]::before { content: attr(data-label); color: var(--t-soft); }
+}
+
+/* Progress: cloth being woven */
+.t-progress { display: grid; gap: .35rem; }
+.t-progress > div:first-child { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; }
+.t-loom { height: 18px; background: repeating-linear-gradient(90deg, var(--t-line) 0 1px, transparent 1px 6px); border-block: 1.5px solid var(--t-edge); }
+.t-loom > div { height: 100%; overflow: hidden; border-inline-end: 3px solid var(--t-ink); transition: width .5s steps(12); }
+
+/* Weave */
+.t-weave { display: block; background: var(--t-ground); }
+.t-avatar { flex: none; display: block; overflow: hidden; }
+.t-empty { display: grid; justify-items: start; gap: .7rem; }
+.t-empty > .t-weave { width: 100%; height: 72px; margin-bottom: .5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .t-loom > div, .t-choice .t-mark::before { transition: none !important; }
+}
+@media (forced-colors: active) {
+  .t-btn, .t-box, .t-sheet, .t-dialog, .t-notice { border: 1px solid; }
+  .t-choice input:checked + .t-mark { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .t-choice input[type="radio"]:checked + .t-mark { background: none; color: Highlight; }
+  .t-choice input[role="switch"] + .t-mark::before { forced-color-adjust: none; background: ButtonText; }
+  .t-tab[aria-selected="true"] { border-bottom: 4px solid Highlight; }
+  .t-loom > div { forced-color-adjust: none; }
+}

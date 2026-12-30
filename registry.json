@@ -1,0 +1,220 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "taan",
+  "homepage": "https://github.com/ganeshparajuli11/taan",
+  "items": [
+    {
+      "name": "all",
+      "type": "registry:item",
+      "title": "Everything",
+      "description": "Every component and the rules. Leaves out the shadcn bridge.",
+      "registryDependencies": [
+        "ganeshparajuli11/taan/styles",
+        "ganeshparajuli11/taan/icon",
+        "ganeshparajuli11/taan/weave",
+        "ganeshparajuli11/taan/button",
+        "ganeshparajuli11/taan/field",
+        "ganeshparajuli11/taan/choice",
+        "ganeshparajuli11/taan/tabs",
+        "ganeshparajuli11/taan/dialog",
+        "ganeshparajuli11/taan/display",
+        "ganeshparajuli11/taan/table",
+        "ganeshparajuli11/taan/rules"
+      ]
+    },
+    {
+      "name": "styles",
+      "type": "registry:component",
+      "title": "Styles",
+      "description": "Tokens, three cloths, dark mode, the step cut and component styles.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/taan/taan.css",
+          "type": "registry:component",
+          "target": "@components/taan/taan.css"
+        }
+      ],
+      "dependencies": [
+        "@fontsource-variable/anek-latin"
+      ]
+    },
+    {
+      "name": "icon",
+      "type": "registry:component",
+      "title": "Icon",
+      "description": "Twelve icons charted on an 11 by 11 grid.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/taan/icon.tsx",
+          "type": "registry:component",
+          "target": "@components/taan/icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "weave",
+      "type": "registry:component",
+      "title": "Weave and avatar",
+      "description": "Turns any word into its own woven pattern.",
+      "registryDependencies": [
+        "ganeshparajuli11/taan/styles"
+      ],
+      "files": [
+        {
+          "path": "registry/taan/weave.tsx",
+          "type": "registry:component",
+          "target": "@components/taan/weave.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:component",
+      "title": "Button",
+      "description": "Main, plain, quiet and bad looks, with a busy state.",
+      "registryDependencies": [
+        "ganeshparajuli11/taan/styles"
+      ],
+      "files": [
+        {
+          "path": "registry/taan/button.tsx",
+          "type": "registry:component",
+          "target": "@components/taan/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:component",
+      "title": "Fields",
+      "description": "Text field, text area and select with label, hint and error.",
+      "registryDependencies": [
+        "ganeshparajuli11/taan/styles",
+        "ganeshparajuli11/taan/icon"
+      ],
+      "files": [
+        {
+          "path": "registry/taan/field.tsx",
+          "type": "registry:component",
+          "target": "@components/taan/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "choice",
+      "type": "registry:component",
+      "title": "Choices",
+      "description": "Checkbox, radio, switch and group.",
+      "registryDependencies": [
+        "ganeshparajuli11/taan/styles",
+        "ganeshparajuli11/taan/icon"
+      ],
+      "files": [
+        {
+          "path": "registry/taan/choice.tsx",
+          "type": "registry:component",
+          "target": "@components/taan/choice.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:component",
+      "title": "Tabs",
+      "description": "Tabs with full keyboard support.",
+      "registryDependencies": [
+        "ganeshparajuli11/taan/styles",
+        "ganeshparajuli11/taan/weave"
+      ],
+      "files": [
+        {
+          "path": "registry/taan/tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/taan/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:component",
+      "title": "Dialog",
+      "description": "A modal built on the browser's dialog element.",
+      "registryDependencies": [
+        "ganeshparajuli11/taan/styles",
+        "ganeshparajuli11/taan/icon"
+      ],
+      "files": [
+        {
+          "path": "registry/taan/dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/taan/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "display",
+      "type": "registry:component",
+      "title": "Display",
+      "description": "Tag, notice, sheet, empty state and progress.",
+      "registryDependencies": [
+        "ganeshparajuli11/taan/styles",
+        "ganeshparajuli11/taan/icon",
+        "ganeshparajuli11/taan/weave"
+      ],
+      "files": [
+        {
+          "path": "registry/taan/display.tsx",
+          "type": "registry:component",
+          "target": "@components/taan/display.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:component",
+      "title": "Table",
+      "description": "A captioned table whose rows stack on a phone.",
+      "registryDependencies": [
+        "ganeshparajuli11/taan/styles"
+      ],
+      "files": [
+        {
+          "path": "registry/taan/table.tsx",
+          "type": "registry:component",
+          "target": "@components/taan/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bridge",
+      "type": "registry:component",
+      "title": "shadcn bridge",
+      "description": "Gives your existing shadcn/ui components Taan's colours, font and square corners.",
+      "registryDependencies": [
+        "ganeshparajuli11/taan/styles"
+      ],
+      "files": [
+        {
+          "path": "registry/taan/bridge.css",
+          "type": "registry:component",
+          "target": "@components/taan/bridge.css"
+        }
+      ]
+    },
+    {
+      "name": "rules",
+      "type": "registry:item",
+      "title": "Rules",
+      "description": "Design rules for people and AI coding tools.",
+      "files": [
+        {
+          "path": "registry/rules/TAAN.md",
+          "type": "registry:file",
+          "target": "~/TAAN.md"
+        }
+      ]
+    }
+  ]
+}
