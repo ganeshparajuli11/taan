@@ -35,6 +35,12 @@ Rules for anyone writing screens in this project, including AI coding tools. Com
 - Sentence case everywhere. No all-capitals labels above headings, no single coloured or italic word in a heading, no 01, 02, 03 unless order matters.
 - Body text is 1rem and lines stay under 70 characters. Nothing is smaller than 0.875rem.
 
+## Motion
+
+- The parts already move, in steps. Do not add fades, slides, bounces or scroll effects around them.
+- `motion="weave"` suits one weave that has just appeared. `motion="run"` suits one large weave on a page and needs a pause button.
+- Use `Progress` when you can count what is left, and `Loading` when you can't. Both say it in words too.
+
 ## Words
 
 - Buttons say what happens: "Save booking", not "Submit".

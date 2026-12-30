@@ -1,3 +1,5 @@
+"use client";
+
 import type { ComponentProps, MouseEvent } from "react";
 
 type Look = "main" | "plain" | "quiet" | "bad";

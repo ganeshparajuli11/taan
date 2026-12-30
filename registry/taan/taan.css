@@ -1,7 +1,9 @@
-/* Taan: tokens, shape and component styles.
-   Change a cloth by setting data-cloth on <html>; change the mode with data-theme or the .dark class. */
+/* Taan: tokens, shape, motion and component styles.
+   Set data-cloth and data-theme (or the .dark class) on <html>. They also work on any element,
+   to show part of a page in another cloth or mode: set both there, and add the t-root class. */
 
-:root {
+:root, [data-theme="light"], [data-cloth="makhamali"] {
+  color-scheme: light;
   --t-ground: #ffffff;
   --t-cloth: #f8f0f2;
   --t-ink: #21131d;
@@ -27,29 +29,32 @@
   --t-step: 4px;
   --t-tap: 44px;
 }
-:root[data-cloth="dhara"] {
+[data-cloth="dhara"] {
   --t-cloth: #ecf3f4; --t-ink: #10222a; --t-soft: #4a5f68; --t-line: #cbd9dd; --t-edge: #6d838c;
   --t-main: #0a5a70; --t-main-deep: #064354; --t-second: #dd8f2d; --t-on-second: #10222a; --t-third: #8e2f45;
 }
-:root[data-cloth="sal"] {
+[data-cloth="sal"] {
   --t-cloth: #f0f4ea; --t-ink: #18210f; --t-soft: #536047; --t-line: #d3dcc8; --t-edge: #75826a;
   --t-main: #2c5a1e; --t-main-deep: #1d4212; --t-second: #ee7f3b; --t-on-second: #18210f; --t-third: #6b2b5c;
 }
 
-:root[data-theme="dark"], :root.dark {
+[data-theme="dark"], .dark {
   color-scheme: dark;
   --t-ground: #1d1119; --t-cloth: #2b1b26; --t-ink: #fbeff4; --t-soft: #ccb5c3; --t-line: #4a3442; --t-edge: #957c8c;
   --t-main: #ff8db5; --t-main-deep: #ffb0cc; --t-on-main: #2b0615; --t-second: #ffb92e; --t-third: #63c9b5;
   --t-good: #7fd6a0; --t-warn: #ffc261; --t-bad: #ff9b85; --t-bad-deep: #ffbcac; --t-on-bad: #330a02; --t-focus: #9cc4ff;
 }
-:root[data-theme="dark"][data-cloth="dhara"], :root.dark[data-cloth="dhara"] {
+[data-theme="dark"][data-cloth="dhara"], .dark[data-cloth="dhara"] {
   --t-ground: #0d1b21; --t-cloth: #162a32; --t-ink: #eaf5f8; --t-soft: #a9c0c9; --t-line: #2c444e; --t-edge: #6f8d99;
   --t-main: #74cfe6; --t-main-deep: #a0e2f2; --t-on-main: #04242e; --t-second: #f3ad55; --t-third: #f08fa5;
 }
-:root[data-theme="dark"][data-cloth="sal"], :root.dark[data-cloth="sal"] {
+[data-theme="dark"][data-cloth="sal"], .dark[data-cloth="sal"] {
   --t-ground: #131a0e; --t-cloth: #202a18; --t-ink: #f2f7ea; --t-soft: #b7c4aa; --t-line: #37452c; --t-edge: #7c8e6e;
   --t-main: #a3d98b; --t-main-deep: #c2e9b0; --t-on-main: #10240a; --t-second: #ff9f63; --t-third: #dc9fce;
 }
+
+/* Lets the step cut open and close when --cut-step changes. */
+@property --cut-step { syntax: "<length>"; inherits: true; initial-value: 4px; }
 
 /* The step cut. The shape is painted by two layers behind the element,
    so focus outlines, menus and shadows on the element itself are never clipped. */
@@ -130,7 +135,7 @@
 .t-choice input[type="radio"]:checked + .t-mark .t-heart { visibility: visible; }
 .t-choice input[role="switch"] { width: 60px; }
 .t-choice input[role="switch"] + .t-mark { width: 48px; justify-items: start; padding: 2px; }
-.t-choice input[role="switch"] + .t-mark::before { content: ""; width: 20px; height: 16px; background: var(--t-edge); transition: translate .14s steps(4); }
+.t-choice input[role="switch"] + .t-mark::before { content: ""; width: 20px; height: 16px; background: var(--t-edge); }
 .t-choice input[role="switch"]:checked + .t-mark::before { background: var(--t-on-main); translate: 20px 0; }
 .t-group { border: 0; padding: 0; margin: 0; min-width: 0; }
 .t-group > legend { font-weight: 600; padding: 0; }
@@ -154,7 +159,7 @@
 .t-dialog { --cut-step: calc(2 * var(--t-step)); --cut-edge: var(--t-ink); --cut-w: 2px; border: 0; background: none; color: var(--t-ink); font-family: var(--t-font); padding: 0; width: min(32rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); }
 .t-dialog[open] { position: fixed; display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .t-dialog::backdrop { background: color-mix(in srgb, var(--t-ink) 55%, transparent); }
-:root[data-theme="dark"] .t-dialog::backdrop, :root.dark .t-dialog::backdrop { background: rgb(0 0 0 / .7); }
+:is([data-theme="dark"], .dark) .t-dialog::backdrop { background: rgb(0 0 0 / .7); }
 .t-dialog-head { display: flex; gap: 1rem; align-items: flex-start; justify-content: space-between; padding: 1.3rem 1.1rem .4rem 1.5rem; }
 .t-dialog-head .t-title { font-size: 1.6rem; padding-top: .35rem; }
 .t-dialog-body { overflow-y: auto; padding: .4rem 1.5rem 1.5rem; }
@@ -173,7 +178,7 @@
 [data-status="bad"] { color: var(--t-bad); }
 
 /* Table */
-.t-table-wrap { overflow-x: auto; }
+.t-table-wrap { overflow-x: auto; container-type: inline-size; }
 .t-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .t-table caption { text-align: start; font-weight: 600; padding-bottom: .5rem; }
 .t-table th { text-align: start; font-weight: 600; color: var(--t-soft); }
@@ -183,7 +188,7 @@
 .t-table [data-num] { text-align: end; white-space: nowrap; }
 .t-table :is(th, td):last-child { padding-inline-end: 0; }
 
-@media (max-width: 560px) {
+@container (max-width: 500px) {
   .t-table, .t-table tbody, .t-table caption { display: block; }
   .t-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .t-table tbody tr { display: grid; padding-block: .8rem; border-bottom: 1px solid var(--t-line); }
@@ -196,17 +201,36 @@
 .t-progress { display: grid; gap: .35rem; }
 .t-progress > div:first-child { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; }
 .t-loom { height: 18px; background: repeating-linear-gradient(90deg, var(--t-line) 0 1px, transparent 1px 6px); border-block: 1.5px solid var(--t-edge); }
-.t-loom > div { height: 100%; overflow: hidden; border-inline-end: 3px solid var(--t-ink); transition: width .5s steps(12); }
+.t-loom > div { height: 100%; overflow: hidden; border-inline-end: 3px solid var(--t-ink); }
 
 /* Weave */
 .t-weave { display: block; background: var(--t-ground); }
 .t-avatar { flex: none; display: block; overflow: hidden; }
+.t-loading { display: inline-flex; align-items: center; gap: .7rem; font-weight: 600; }
+.t-loading > span:first-child { width: 72px; height: 16px; background: repeating-linear-gradient(90deg, var(--t-line) 0 1px, transparent 1px 6px); }
 .t-empty { display: grid; justify-items: start; gap: .7rem; }
 .t-empty > .t-weave { width: 100%; height: 72px; margin-bottom: .5rem; }
 
-@media (prefers-reduced-motion: reduce) {
-  .t-loom > div, .t-choice .t-mark::before { transition: none !important; }
+/* Motion moves in steps, one row of thread at a time. It never fades, floats or bounces.
+   It runs only for people who haven't asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .t-btn.t-cut { transition: --cut-step .16s steps(4); }
+  .t-btn.t-cut:hover:not(:disabled, [aria-disabled="true"]) { --cut-step: calc(1.75 * var(--t-step)); }
+  .t-btn.t-cut:active:not(:disabled, [aria-disabled="true"]) { --cut-step: calc(.5 * var(--t-step)); }
+  .t-choice .t-mark::before { transition: translate .14s steps(4); }
+  .t-choice input:checked + .t-mark > svg { animation: t-across .18s steps(5); }
+  .t-tab[aria-selected="true"] > .t-weave { animation: t-across .24s steps(8); }
+  .t-loom > div { transition: width .5s steps(12); }
+  .t-dialog[open] { animation: t-down .22s steps(8); }
+  .t-notice[role] { animation: t-across .28s steps(10); }
+  .t-weave[data-motion="weave"] { animation: t-down 1.1s steps(24); }
+  .t-weave[data-motion="run"] > rect { animation: t-run 12s steps(48) infinite; }
+  .t-loading .t-weave { animation: t-loading 1.8s steps(12) infinite; }
 }
+@keyframes t-across { from { clip-path: inset(-4px 100% -4px -4px); } to { clip-path: inset(-4px); } }
+@keyframes t-down { from { clip-path: inset(-8px -8px 100% -8px); } to { clip-path: inset(-8px); } }
+@keyframes t-run { to { transform: translateX(var(--t-run)); } }
+@keyframes t-loading { 0% { clip-path: inset(0 100% 0 0); } 45%, 55% { clip-path: inset(0); } 100% { clip-path: inset(0 0 0 100%); } }
 @media (forced-colors: active) {
   .t-btn, .t-box, .t-sheet, .t-dialog, .t-notice { border: 1px solid; }
   .t-choice input:checked + .t-mark { forced-color-adjust: none; background: Highlight; color: HighlightText; }

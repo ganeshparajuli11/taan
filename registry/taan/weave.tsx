@@ -74,23 +74,25 @@ export type WeaveProps = {
   thread?: number;
   /** Give a label only when the cloth tells the reader something. It is hidden from screen readers otherwise. */
   label?: string;
+  /** weave: rows appear from the top when it first shows. run: the cloth moves along slowly, for one large weave at most, with a way to pause it. */
+  motion?: "weave" | "run";
   className?: string;
   style?: CSSProperties;
 };
 
-export function Weave({ word, thread = 4, label, className = "", style }: WeaveProps) {
+export function Weave({ word, thread = 4, label, motion, className = "", style }: WeaveProps) {
   // The word is part of the id because two React roots on one page can hand out the same useId.
   const id = `w${useId().replace(/[^a-zA-Z0-9]/g, "")}-${hash(word)}-${String(thread).replace(".", "_")}`;
   const cloth = weave(word);
   return (
-    <svg className={`t-weave ${className}`} style={style} width="100%" height="100%" shapeRendering="crispEdges"
+    <svg className={`t-weave ${className}`} data-motion={motion} style={{ "--t-run": `${cloth.size * thread}px`, ...style } as CSSProperties} width="100%" height="100%" shapeRendering="crispEdges"
       {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}>
       <defs>
         <pattern id={id} width={cloth.size} height={cloth.size} patternUnits="userSpaceOnUse" patternTransform={`scale(${thread})`}>
           {[1, 2, 3, 4].map((t) => <path key={t} d={threadPath(cloth, t)} style={{ fill: THREADS[t] }} />)}
         </pattern>
       </defs>
-      <rect width="100%" height="100%" fill={`url(#${id})`} />
+      <rect x={-cloth.size * thread} width="100%" height="100%" style={{ width: `calc(100% + ${cloth.size * thread}px)` }} fill={`url(#${id})`} />
     </svg>
   );
 }

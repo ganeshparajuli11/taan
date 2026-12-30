@@ -1,4 +1,4 @@
-// Opens the built preview in Chromium: axe on every cloth and mode, keyboard use, and page width on phones.
+// Opens the built website in Chromium: axe on every page, cloth and mode, keyboard use, reduced motion and phone width.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -25,29 +25,46 @@ async function audit(page, where) {
   const found = await page.evaluate(async () => (await window.axe.run()).violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`));
   problems.push(...found.map((f) => `${where}: ${f}`));
 }
-await Promise.all([1280, 700, 360].map(async (width) => {
-  const page = await browser.newPage({ viewport: { width, height: 900 } });
-  page.on("pageerror", (e) => problems.push(`error: ${e.message}`));
-  page.on("console", (m) => m.type() === "error" && problems.push(`console: ${m.text()}`));
-  await page.goto(url);
-  const over = await page.evaluate(() => [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest(".t-table-wrap, pre, .hero, .t-tabs, svg")).map((e) => e.className || e.tagName));
-  if (over.length) problems.push(`wider than ${width}: ${over.slice(0, 5)}`);
-  for (const cloth of ["Makhamali", "Dhara", "Sal"]) for (const dark of [false, true]) {
-    await page.getByLabel(cloth).check();
-    await page.getByLabel("Dark").setChecked(dark);
-    await audit(page, `${width} ${cloth} ${dark ? "dark" : "light"}`);
+const FILES = ["index.html", "components.html", "guide.html"];
+const views = FILES.flatMap((file) => [1280, 700, 360].map((width) => [file, width]));
+await Promise.all(views.map(async ([file, width]) => {
+  const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+  page.on("pageerror", (e) => problems.push(`${file}: ${e.message}`));
+  page.on("console", (m) => m.type() === "error" && problems.push(`${file}: ${m.text()}`));
+  await page.goto(url + file);
+  const over = await page.evaluate(() => [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest(".t-table-wrap, pre, .hero, .t-tabs, .docs > nav, svg")).map((e) => e.className || e.tagName));
+  if (over.length) problems.push(`${file} wider than ${width}: ${over.slice(0, 5)}`);
+  for (const cloth of width === 1280 ? ["Makhamali", "Dhara", "Sal"] : ["Makhamali"]) for (const dark of [false, true]) {
+    await page.locator("header").getByLabel(cloth).check();
+    await page.getByLabel("Dark", { exact: true }).and(page.getByRole("switch")).setChecked(dark);
+    await audit(page, `${file} ${width} ${cloth} ${dark ? "dark" : "light"}`);
   }
+  const moving = await page.evaluate(() => document.getAnimations().length);
+  if (moving) problems.push(`${file}: ${moving} animations run with reduced motion`);
   await page.close();
 }));
-
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 page.setDefaultTimeout(5000);
-await page.goto(url);
-await page.getByRole("tab", { name: "Room" }).focus();
+await page.goto(url + "components.html");
+const light = page.locator("#tabs").getByRole("group", { name: "Light" });
+await light.getByRole("tab", { name: "Room" }).focus();
 await page.keyboard.press("ArrowRight");
-assert.equal(await page.getByRole("tab", { name: "Meals" }).getAttribute("aria-selected"), "true");
+assert.equal(await light.getByRole("tab", { name: "Meals" }).getAttribute("aria-selected"), "true");
 await page.keyboard.press("End");
-assert.ok(await page.getByText("No reviews yet").isVisible());
+assert.ok(await light.getByText("No reviews yet").isVisible());
+
+await page.locator("#dialog").getByRole("group", { name: "Dark" }).getByRole("button", { name: "Delete room" }).click();
+assert.equal(await page.evaluate(() => document.activeElement.textContent), "Keep it");
+await page.keyboard.press("Enter");
+await page.getByRole("dialog").waitFor({ state: "hidden" });
+
+// The chosen cloth and mode carry over to the next page.
+await page.locator("header").getByLabel("Sal").check();
+await page.goto(url + "index.html");
+assert.equal(await page.evaluate(() => document.documentElement.dataset.cloth), "sal");
+assert.ok(await page.locator("header").getByLabel("Sal").isChecked());
+await page.getByRole("button", { name: "Pause the cloth" }).click();
+await page.getByRole("button", { name: "Move the cloth" }).waitFor();
 
 const opener = page.getByRole("button", { name: "Add booking" });
 await opener.focus();
@@ -70,8 +87,6 @@ await page.keyboard.type("Asha Tamang");
 await page.keyboard.press("Enter");
 await page.getByText("Asha Tamang is booked in").waitFor();
 assert.equal(await page.getByRole("row").count(), 6);
-await page.getByRole("button", { name: "Delete room" }).click();
-assert.equal(await page.evaluate(() => document.activeElement.textContent), "Keep it");
 await browser.close();
 server.close();
 assert.deepEqual(problems, []);

@@ -1,0 +1,1 @@
+{ "extends": "../tsconfig.json", "compilerOptions": { "noEmit": false, "declaration": true, "emitDeclarationOnly": true, "allowImportingTsExtensions": false, "rootDir": "../registry/taan", "outDir": "../pkg/dist" }, "include": ["../registry/taan"] }

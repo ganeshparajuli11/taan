@@ -2,6 +2,10 @@
 
 An accessible React component kit with a look of its own: stepped edges, flat strong colour, and patterns that every word weaves for itself.
 
+**[See it live](https://ganeshparajuli11.github.io/taan/)** in light and dark, with code for every component.
+
+[![Taan: a component kit that looks woven, not generated](site/share.png)](https://ganeshparajuli11.github.io/taan/)
+
 Most generated interfaces share the same rounded cards, purple gradients and grey circles. Taan gives you, and the AI tools you code with, a different place to start.
 
 ## What makes it different
@@ -10,6 +14,7 @@ Most generated interfaces share the same rounded cards, purple gradients and gre
 - **The step cut.** Boxes have two stepped corners, like the edge of a woven motif. There is no `border-radius`.
 - **Status is a glyph and words**, never colour alone.
 - **Rules ship with the code.** `TAAN.md` tells people and AI coding tools how to lay out a screen with the kit.
+- **Motion in steps**, like rows of thread. It stops for people who ask their device for less motion.
 - **Three cloths**, each with a dark mode: Makhamali (the default), Dhara and Sal. Tests check their text and control colours against WCAG AA contrast.
 
 ## Install
@@ -33,11 +38,27 @@ import { Button } from "@/components/taan/button";
 
 Set the cloth and mode on the `html` element: `<html data-cloth="dhara" data-theme="dark">`. A `.dark` class also works. To use an AI coding tool, point its instructions file at `TAAN.md`.
 
+### As a package
+
+To get updates through npm instead of copying the code, install it from GitHub Packages. GitHub asks for a token there even for public packages, so create a [classic token](https://github.com/settings/tokens) with `read:packages` and use it as the password.
+
+```bash
+npm config set @ganeshparajuli11:registry https://npm.pkg.github.com
+npm login --scope=@ganeshparajuli11 --auth-type=legacy --registry=https://npm.pkg.github.com
+npm install @ganeshparajuli11/taan
+```
+
+```tsx
+import "@fontsource-variable/anek-latin/standard.css";
+import "@ganeshparajuli11/taan/taan.css";
+import { Button } from "@ganeshparajuli11/taan";
+```
+
 Already have shadcn/ui components? Add `ganeshparajuli11/taan/bridge` and import `bridge.css` after your global styles to give them Taan's colours and font.
 
 ## Parts
 
-Button, link button, text field, text area, select, checkbox, radio, switch, tabs, dialog, tag, notice, sheet, empty state, progress, table, avatar, weave and icons.
+Button, link button, text field, text area, select, checkbox, radio, switch, tabs, dialog, tag, notice, sheet, empty state, progress, loading, table, avatar, weave and icons.
 
 They have no runtime dependency beyond React. Select and dialog use the browser's own elements.
 
@@ -46,12 +67,16 @@ They have no runtime dependency beyond React. Select and dialog use the browser'
 ```bash
 npm install
 npm test                 # contrast, weave and component tests
-npm run build            # builds the preview into dist/
+npm run build            # builds the website into dist/
+npm run package          # builds the npm package into pkg/
+npm run test:package     # installs the package in an empty project
 npm run test:browser     # needs Playwright: axe, keyboard and phone width
 npm run registry         # rewrites registry.json after you add a part
 ```
 
 Automated checks can't prove a screen is accessible. Test yours with a keyboard and a screen reader too.
+
+A push to `main` publishes the website. It also publishes the package when `version` in `package.json` is new.
 
 ## Thanks
 

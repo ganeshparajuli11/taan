@@ -17,7 +17,7 @@ const parts = [
   item("choice", "Choices", "Checkbox, radio, switch and group.", ["choice.tsx"], ["styles", "icon"]),
   item("tabs", "Tabs", "Tabs with full keyboard support.", ["tabs.tsx"], ["styles", "weave"]),
   item("dialog", "Dialog", "A modal built on the browser's dialog element.", ["dialog.tsx"], ["styles", "icon"]),
-  item("display", "Display", "Tag, notice, sheet, empty state and progress.", ["display.tsx"], ["styles", "icon", "weave"]),
+  item("display", "Display", "Tag, notice, sheet, empty state, progress and loading.", ["display.tsx"], ["styles", "icon", "weave"]),
   item("table", "Table", "A captioned table whose rows stack on a phone.", ["table.tsx"], ["styles"]),
   item("bridge", "shadcn bridge", "Gives your existing shadcn/ui components Taan's colours, font and square corners.", ["bridge.css"], ["styles"]),
   { name: "rules", type: "registry:item", title: "Rules", description: "Design rules for people and AI coding tools.",

@@ -13,7 +13,7 @@ export function Table<Row>({ caption, columns, rows, rowKey, empty = "Nothing he
   caption: string; columns: Column<Row>[]; rows: Row[]; rowKey: (row: Row) => string; empty?: ReactNode;
 }) {
   return (
-    <div className="t-table-wrap" role="region" aria-label={caption} tabIndex={0}>
+    <div className="t-table-wrap" role="group" aria-label={caption} tabIndex={0}>
       <table className="t-table" role="table">
         <caption>{caption}</caption>
         <thead role="rowgroup"><tr role="row">{columns.map((c) => <th key={c.key} role="columnheader" scope="col" data-num={c.number || undefined}>{c.label}</th>)}</tr></thead>

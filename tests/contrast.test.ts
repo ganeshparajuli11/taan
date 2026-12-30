@@ -4,7 +4,7 @@ import { test } from "node:test";
 
 const css = readFileSync(new URL("../registry/taan/taan.css", import.meta.url), "utf8");
 const block = (selector: string) => {
-  const at = css.indexOf(selector + " {");
+  const at = css.indexOf("\n" + selector + " {");
   assert.ok(at >= 0, `missing ${selector}`);
   return Object.fromEntries([...css.slice(at, css.indexOf("}", at)).matchAll(/--t-([\w-]+):\s*(#[0-9a-f]{6})/g)].map((m) => [m[1], m[2]]));
 };
@@ -17,13 +17,13 @@ const contrast = (a: string, b: string) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
-const base = block(":root");
-const dark = block(':root[data-theme="dark"], :root.dark');
+const base = block(':root, [data-theme="light"], [data-cloth="makhamali"]');
+const dark = block('[data-theme="dark"], .dark');
 const cloths: Record<string, Record<string, string>> = { "makhamali light": base, "makhamali dark": { ...base, ...dark } };
 for (const c of ["dhara", "sal"]) {
-  const own = block(`:root[data-cloth="${c}"]`);
+  const own = block(`[data-cloth="${c}"]`);
   cloths[`${c} light`] = { ...base, ...own };
-  cloths[`${c} dark`] = { ...base, ...own, ...dark, ...block(`:root[data-theme="dark"][data-cloth="${c}"], :root.dark[data-cloth="${c}"]`) };
+  cloths[`${c} dark`] = { ...base, ...own, ...dark, ...block(`[data-theme="dark"][data-cloth="${c}"], .dark[data-cloth="${c}"]`) };
 }
 const PAIRS: [string, string, number][] = [
   ...["ground", "cloth"].flatMap((bg) => [

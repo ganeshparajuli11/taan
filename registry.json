@@ -157,7 +157,7 @@
       "name": "display",
       "type": "registry:component",
       "title": "Display",
-      "description": "Tag, notice, sheet, empty state and progress.",
+      "description": "Tag, notice, sheet, empty state, progress and loading.",
       "registryDependencies": [
         "ganeshparajuli11/taan/styles",
         "ganeshparajuli11/taan/icon",
